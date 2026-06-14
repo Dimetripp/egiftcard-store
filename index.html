@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eGift Cards - Digital Gifts Delivered Instantly</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🎁 eGiftCards</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#cards">Our Cards</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Perfect Digital Gifts, Delivered Instantly</h1>
+            <p>Send beautiful eGift cards to anyone, anywhere. No physical delivery required!</p>
+            <button class="cta-button" onclick="document.getElementById('cards').scrollIntoView({behavior: 'smooth'})">
+                Browse Gift Cards
+            </button>
+        </div>
+    </section>
+
+    <!-- Gift Cards Section -->
+    <section id="cards" class="cards-section">
+        <div class="container">
+            <h2>Choose Your Gift Card</h2>
+            <div class="cards-grid">
+                <!-- Cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Select Amount</h3>
+                    <p>Choose from preset amounts or customize your gift card value</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Add Message</h3>
+                    <p>Personalize with a custom message for the recipient</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Secure Payment</h3>
+                    <p>Pay securely with Stripe - we accept all major credit cards</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Instant Delivery</h3>
+                    <p>Gift card is sent instantly via email to the recipient</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Complete Your Purchase</h2>
+            
+            <form id="checkout-form">
+                <!-- Recipient Information -->
+                <div class="form-section">
+                    <h3>Recipient Information</h3>
+                    <div class="form-group">
+                        <label for="recipient-name">Recipient Name *</label>
+                        <input type="text" id="recipient-name" name="recipient_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipient-email">Recipient Email *</label>
+                        <input type="email" id="recipient-email" name="recipient_email" required>
+                    </div>
+                </div>
+
+                <!-- Sender Information -->
+                <div class="form-section">
+                    <h3>Your Information</h3>
+                    <div class="form-group">
+                        <label for="sender-name">Your Name *</label>
+                        <input type="text" id="sender-name" name="sender_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sender-email">Your Email *</label>
+                        <input type="email" id="sender-email" name="sender_email" required>
+                    </div>
+                </div>
+
+                <!-- Gift Message -->
+                <div class="form-section">
+                    <h3>Personal Message</h3>
+                    <div class="form-group">
+                        <label for="message">Message (optional)</label>
+                        <textarea id="message" name="message" rows="4" maxlength="500"></textarea>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="form-section order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-item">
+                        <span>Gift Card Amount:</span>
+                        <span id="summary-amount">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Processing Fee:</span>
+                        <span id="summary-fee">$0.00</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total:</span>
+                        <span id="summary-total">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Stripe Payment Element -->
+                <div class="form-section">
+                    <h3>Payment Method</h3>
+                    <div id="payment-element"></div>
+                    <div id="payment-message" class="hidden"></div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit-button" class="submit-button">
+                    Complete Purchase
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 eGiftCards. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

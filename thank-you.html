@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - eGift Cards</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .thank-you-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 2rem;
+        }
+        
+        .thank-you-content {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .thank-you-content h1 {
+            color: var(--success-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .thank-you-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .thank-you-content p {
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .confirmation-info {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .info-value {
+            color: #6b7280;
+        }
+        
+        .home-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .home-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="thank-you-container">
+        <div class="thank-you-content">
+            <div class="thank-you-icon">✓</div>
+            <h1>Thank You!</h1>
+            <p>Your gift card purchase was successful.</p>
+            
+            <div class="confirmation-info">
+                <div class="info-item">
+                    <span class="info-label">Recipient Email:</span>
+                    <span class="info-value" id="recipient-email-display">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Gift Card Amount:</span>
+                    <span class="info-value" id="amount-display">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value" style="color: var(--success-color);">Sent ✓</span>
+                </div>
+            </div>
+            
+            <p style="font-size: 0.9rem; color: #9ca3af;">
+                A gift card has been sent to the recipient's email address. 
+                They can view and redeem it instantly.
+            </p>
+            
+            <a href="index.html" class="home-button">Send Another Gift Card</a>
+        </div>
+    </div>
+
+    <script>
+        // Get payment intent status from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const paymentIntentId = urlParams.get('payment_intent');
+        
+        // Try to get order info from localStorage
+        const orderInfo = JSON.parse(localStorage.getItem('lastOrder') || '{}');
+        
+        if (orderInfo.recipientEmail) {
+            document.getElementById('recipient-email-display').textContent = orderInfo.recipientEmail;
+            document.getElementById('amount-display').textContent = '$' + orderInfo.amount;
+        }
+        
+        // Clear the stored order after displaying
+        localStorage.removeItem('lastOrder');
+    </script>
+</body>
+</html>
